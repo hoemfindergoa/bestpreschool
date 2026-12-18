@@ -170,7 +170,7 @@ const Footer = () => {
 
           {/* --- BRAND BLOCK --- */}
           <motion.div variants={itemVariants} className="space-y-6">
-            <div className=" inline-block px-10 py-1 shadow-sm rounded-md">
+            <div className=" inline-block px-10 py-1 shadow-sm rounded-mdblog">
               <Link href="/" className="inline-block">
                 <Image src={logo} alt="Logo" className="w-[140px] h-auto" />
               </Link>

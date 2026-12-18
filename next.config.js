@@ -1,18 +1,19 @@
 /** @type {import('next').NextConfig} */
 
-const nextConfig = { 
-    images:{
-        remotePatterns:[{
-            hostname:"avatars.githubusercontent.com",
-            protocol:"https",
+const nextConfig = {
+    images: {
+        unoptimized: true,
+        remotePatterns: [{
+            hostname: "avatars.githubusercontent.com",
+            protocol: "https",
         },
         {
-            hostname:"lh3.googleusercontent.com",
-            protocol:"https",
+            hostname: "lh3.googleusercontent.com",
+            protocol: "https",
         },
         {
-            hostname:"scontent-lhr6-2.cdninstagram.com",
-            protocol:"https",
+            hostname: "scontent-lhr6-2.cdninstagram.com",
+            protocol: "https",
         },
         {
             protocol: "https",
@@ -33,10 +34,10 @@ const nextConfig = {
 
 
 
-       
-    ]
 
-        
+        ]
+
+
     }
 }
 module.exports = nextConfig;
