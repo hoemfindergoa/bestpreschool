@@ -1,9 +1,8 @@
 
 import Programs from '@/components/SmallProgram';
-import SmallAbout from '@/components/SmallAbout';
 import HeroNEW from '@/components/HeroNew';
 import ProgramsSection from '@/components/ProgramsNew';
-import WhyChooseUs from '@/components/BlogComponents';
+// import WhyChooseUs from '@/components/BlogComponents';
 import Homecta from '@/components/HomeCta';
 import Daycare from '@/components/Daycare';
 import FaqSection from '@/components/Faqsection';
@@ -15,7 +14,7 @@ export default function Page() {
       <ProgramsSection />
       <Daycare />
       <Programs />
-      <WhyChooseUs />
+      {/* <WhyChooseUs /> */}
       <FaqSection />
 
     </div>
