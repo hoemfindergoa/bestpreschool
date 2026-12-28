@@ -8,9 +8,9 @@
    ========================================================= */
 
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'u638669370_best');      // e.g. u123456789_bestpreschool
-define('DB_USER', 'u638669370_best');      // e.g. u123456789_bestpreschool
-define('DB_PASS', 'H=qNvD142GH6');
+define('DB_NAME', 'u585870322_bestpre');      // e.g. u123456789_bestpreschool
+define('DB_USER', 'u585870322_bestpre');      // e.g. u123456789_bestpreschool
+define('DB_PASS', 'O>6mlr^Wm');
 /* ---------- Email - Resend (https://resend.com) ----------
    Paste the API key in Admin > Resend API Key.
    You may also put it here; a key saved in the admin is used instead. */
