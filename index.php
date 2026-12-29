@@ -300,4 +300,69 @@ $nStates = count(array_unique(array_column($locs, 'state')));
 </section>
 <?php endif; ?>
 
+<?php
+/* ===== POPUP BANNER (shows for 10 seconds, works on mobile too) =====
+   Change the file name below. Image or video both work, e.g.
+   popup/1.mp4   popup/1.jpg   popup/banner.png                         */
+$popup = 'popup/1.mp4';
+
+if (is_file(__DIR__ . '/' . $popup)):
+    $is_video = in_array(strtolower(pathinfo($popup, PATHINFO_EXTENSION)), ['mp4', 'webm']);
+    $src = $popup . '?v=' . filemtime(__DIR__ . '/' . $popup);
+?>
+<div id="ldPopup" class="ld-popup" role="dialog" aria-modal="true">
+  <div class="ld-popup-box">
+    <button type="button" class="ld-popup-close" aria-label="Close">&times;</button>
+    <?php if ($is_video): ?>
+      <video src="<?= $src ?>" autoplay muted playsinline webkit-playsinline loop preload="auto"></video>
+    <?php else: ?>
+      <img src="<?= $src ?>" alt="Little Dreamers at Cambridge">
+    <?php endif; ?>
+    <div class="ld-popup-timer"><span></span></div>
+  </div>
+</div>
+<style>
+.ld-popup{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,20,15,.75);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;-webkit-tap-highlight-color:transparent}
+.ld-popup.show{opacity:1;visibility:visible}
+.ld-popup-box{position:relative;width:auto;max-width:min(720px,94vw);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.45);transform:scale(.7);transition:transform .55s cubic-bezier(.22,1.5,.36,1)}
+.ld-popup.show .ld-popup-box{transform:none}
+.ld-popup-box img,.ld-popup-box video{display:block;width:auto;height:auto;max-width:100%;max-height:85vh;max-height:85dvh;margin:auto;object-fit:contain;background:#000}
+.ld-popup-box img{background:#fff}
+.ld-popup-close{position:absolute;top:10px;right:10px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#173d2a;font-size:30px;line-height:40px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3);touch-action:manipulation}
+.ld-popup-timer{height:6px;background:#e7efe9}
+.ld-popup-timer span{display:block;height:100%;background:linear-gradient(90deg,#2e9d4f,#ffd43b,#e8434b);transform-origin:left}
+.ld-popup.show .ld-popup-timer span{animation:ldPopupTime 10s linear forwards}
+@keyframes ldPopupTime{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+body.ld-popup-open{overflow:hidden}
+
+/* ---- mobile phones ---- */
+@media (max-width:640px){
+  .ld-popup{padding:12px}
+  .ld-popup-box{max-width:100%;width:100%;border-radius:16px}
+  .ld-popup-box img,.ld-popup-box video{width:100%;max-height:78vh;max-height:78dvh}
+  .ld-popup-close{top:8px;right:8px;width:46px;height:46px;font-size:32px;line-height:44px}
+}
+</style>
+<script>
+(function () {
+  var p = document.getElementById('ldPopup'), v = p.querySelector('video'), t;
+  function close() {
+    p.classList.remove('show'); document.body.classList.remove('ld-popup-open');
+    clearTimeout(t); if (v) v.pause();
+    setTimeout(function () { p.remove(); }, 450);
+  }
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      p.classList.add('show'); document.body.classList.add('ld-popup-open');
+      if (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      t = setTimeout(close, 10000);            // 10 seconds
+    }, 600);
+  });
+  p.querySelector('.ld-popup-close').addEventListener('click', close);
+  p.addEventListener('click', function (e) { if (e.target === p) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+<?php endif; ?>
+
 <?php require __DIR__ . '/includes/footer.php'; ?>
