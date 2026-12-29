@@ -7,7 +7,17 @@ $meta_desc = $meta_desc ?? c('home_meta_desc');
 /* Header menu rows -> [['item' => row, 'subs' => [rows]]] */
 function menu_tree(): array {
     $tree = [];
-    foreach (cr('menu_header') as $r) {
+    $rows = cr('menu_header');
+    // ERP is always in the menu, after Franchise. (If the menu already has its own erp.php link, that one is used.)
+    if (!array_filter($rows, fn($r) => ($r['url'] ?? '') === 'erp.php')) {
+        $at = count($rows);
+        foreach ($rows as $i => $r) if (($r['url'] ?? '') === 'franchise.php' && ($r['level'] ?? 'main') !== 'sub') {
+            for ($at = $i + 1; $at < count($rows) && ($rows[$at]['level'] ?? 'main') === 'sub'; $at++);
+            break;
+        }
+        array_splice($rows, $at, 0, [['label' => 'ERP', 'url' => 'erp.php', 'level' => 'main', 'show' => '1', 'tab' => '0']]);
+    }
+    foreach ($rows as $r) {
         if (($r['level'] ?? 'main') === 'sub' && $tree) $tree[count($tree) - 1]['subs'][] = $r;
         elseif (($r['level'] ?? 'main') !== 'sub') $tree[] = ['item' => $r, 'subs' => []];
     }
@@ -73,7 +83,7 @@ $ga = preg_match('/^(G|UA|AW)-[A-Z0-9\-]{4,20}$/i', trim(c('site_ga'))) ? trim(c
 <?php if (!empty($canonical)): ?><link rel="canonical" href="<?= e($canonical) ?>">
 <?php endif; ?><?php if (!empty($json_ld)): ?><script type="application/ld+json"><?= json_encode($json_ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <?php endif; ?><link rel="icon" href="<?= e(ci('site_favicon') ?: 'assets/img/favicon.png') ?>">
-<link rel="stylesheet" href="assets/css/style.css?v=10">
+<link rel="stylesheet" href="assets/css/style.css?v=12">
 <?php if ($vars): ?><style>:root{<?= $vars ?>}</style>
 <?php endif; ?>
 <script>window.CSRF = "<?= csrf_token() ?>";
