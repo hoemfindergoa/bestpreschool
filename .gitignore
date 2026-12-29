@@ -1,0 +1,17 @@
+# Passwords and secrets
+config.php
+.env
+.env.*
+
+# Pictures uploaded through the admin panel
+uploads/*
+
+# Backups, zips and logs
+*.zip
+*.log
+*.bak
+
+# Computer and editor files
+.DS_Store
+Thumbs.db
+.vscode/

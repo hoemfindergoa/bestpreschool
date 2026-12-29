@@ -228,12 +228,12 @@ function loc_card(array $l, int $delay = 0): string {
     return '<article class="lcard reveal ' . ($open ? 'open' : 'soon') . '" data-delay="' . $delay . '" data-status="' . e($l['status']) . '" data-brand="' . e($l['brand']) . '" data-state="' . e($l['state']) . '" data-search="' . e($search) . '">
       ' . brand_mark($l['brand'], 'card') . '<div class="lc-top">' .
       ($open ? '<span class="status-badge open"><i class="dot"></i>Admission Open</span>' : '<span class="status-badge soon"><i class="dot"></i>Opening Shortly</span>') . '</div>
-      <h4><a href="school.php?id=' . (int)$l['id'] . '">' . e($l['city']) . '</a></h4>
+      <h4><a href="' . e(school_url((int)$l['id'])) . '">' . e($l['city']) . '</a></h4>
       <div class="state">' . icon('pin', '#ff4d8d') . e($l['state']) . '</div>
       <p class="addr">' . ($open ? e($l['address']) : 'This new school is opening shortly. Open its page to register your interest.') . '</p>' .
       (!$open ? '<span class="soon-art">🏗️</span>' : '') . '
       <div class="lc-actions">' .
-        '<a class="btn ' . ($open ? 'btn-pink' : 'btn-yellow') . ' lc-main" href="school.php?id=' . (int)$l['id'] . '">View School →</a>' .
+        '<a class="btn ' . ($open ? 'btn-pink' : 'btn-yellow') . ' lc-main" href="' . e(school_url((int)$l['id'])) . '">View School →</a>' .
         ($open && $tel ? '<a class="btn btn-green" style="flex:0 0 46px;padding:10px" href="tel:' . e($tel) . '" aria-label="Call">📞</a>' : '') . '
       </div></article>';
 }

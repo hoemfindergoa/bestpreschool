@@ -107,6 +107,22 @@ function csrf_ok($t): bool { return is_string($t) && !empty($_SESSION['csrf']) &
 function all_locations(bool $withHidden = false): array {
     return db()->query('SELECT * FROM locations ' . ($withHidden ? '' : 'WHERE COALESCE(visible,1)=1 ') . 'ORDER BY status ASC, sort_order ASC, id ASC')->fetchAll();
 }
+/* Web address of a school's page, made from its full name and city:
+   little-dreamers-at-cambridge-preschool-and-daycare-mohali (the .htaccess file sends it to school.php) */
+function school_slugs(): array {
+    static $map = null;
+    if ($map !== null) return $map;
+    $map = []; $used = [];
+    $all = all_locations(true);
+    usort($all, fn($a, $b) => (int)$a['id'] <=> (int)$b['id']);
+    foreach ($all as $l) {
+        $s = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(brand_full($l['brand']) . ' ' . $l['city'])), '-') ?: 'school';
+        if (isset($used[$s])) $s .= '-' . (int)$l['id']; // two schools with the same name
+        $used[$s] = 1; $map[(int)$l['id']] = $s;
+    }
+    return $map;
+}
+function school_url(int $id): string { return school_slugs()[$id] ?? 'school.php?id=' . $id; }
 function first_phone(string $p): string {
     $p = preg_split('/\s*(\|\||\/)\s*/', $p)[0] ?? '';
     return preg_replace('/[^0-9+]/', '', $p);

@@ -9,3 +9,11 @@ DirectoryIndex index.php
     Deny from all
   </IfModule>
 </FilesMatch>
+
+# School pages: /little-dreamers-at-cambridge-preschool-and-daycare-mohali
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^([A-Za-z0-9-]+)$ school.php?slug=$1 [L]
+</IfModule>

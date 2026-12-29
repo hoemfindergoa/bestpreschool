@@ -140,7 +140,7 @@ admin_header('School Locations', 'loc');
           <button class="st-toggle <?= $l['status'] ?>" title="Click to switch status"><?= $l['status'] === 'open' ? '🟢 Admission Open' : '🟡 Opening Shortly' ?></button></form></td>
         <td class="row-actions">
           <a class="btn btn-sm" href="locations.php?edit=<?= $l['id'] ?>#form">Edit</a>
-          <a class="btn btn-sm" target="_blank" href="../school.php?id=<?= $l['id'] ?>">View</a>
+          <a class="btn btn-sm" target="_blank" href="../<?= e(school_url((int)$l['id'])) ?>">View</a>
 <?php if (can('schools_delete')): ?>
           <form method="post" style="display:inline"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= $l['id'] ?>">
             <button class="btn btn-sm btn-danger" data-confirm="Delete <?= e($l['city']) ?>?">Delete</button></form><?php endif; ?>

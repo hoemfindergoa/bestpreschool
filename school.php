@@ -1,16 +1,29 @@
 <?php
 require_once __DIR__ . '/includes/db.php';
+$slug = is_string($_GET['slug'] ?? null) ? strtolower($_GET['slug']) : '';
+$id = $slug !== '' ? (int)array_search($slug, school_slugs(), true) : (int)($_GET['id'] ?? 0);
 $st = db()->prepare('SELECT * FROM locations WHERE id=? AND COALESCE(visible,1)=1');
-$st->execute([(int)($_GET['id'] ?? 0)]);
+$st->execute([$id]);
 $loc = $st->fetch();
-if (!$loc) { header('Location: admissions.php'); exit; }
+if (!$loc && $slug === '') { header('Location: admissions.php'); exit; }
+if (!$loc) {
+    http_response_code(404);
+    $page_title = 'Page not found | ' . site('name');
+    require __DIR__ . '/includes/header.php';
+    page_banner('Page Not Found', 'This page has moved or does not exist.', 'yellow');
+    echo '<section class="sec" style="text-align:center"><a class="btn btn-pink" href="admissions.php">See All Schools →</a></section>';
+    require __DIR__ . '/includes/footer.php';
+    exit;
+}
+// old links (school.php?id=15) go to the address with the school's name
+if ($slug === '') { header('Location: ' . school_url((int)$loc['id']), true, 301); exit; }
 $open = $loc['status'] === 'open';
 $tk = ['city' => $loc['city'], 'town' => town_of($loc['city']), 'state' => $loc['state'], 'brand' => brand_full($loc['brand'])];
 $page_title = c('sp_seo_title', $tk);
 $meta_desc = c($open ? 'sp_seo_open' : 'sp_seo_soon', $tk);
 $host = preg_replace('/[^a-z0-9.\-:]/i', '', $_SERVER['HTTP_HOST'] ?? '');
 $base = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https://' : 'http://') . $host . rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/') . '/';
-$canonical = $base . 'school.php?id=' . (int)$loc['id'];
+$canonical = $base . school_url((int)$loc['id']);
 // tells Google that this page is about one school at this address
 $json_ld = ['@context' => 'https://schema.org', '@type' => ['Preschool', 'ChildCare'], 'name' => $tk['brand'] . ', ' . $loc['city'], 'description' => $meta_desc, 'url' => $canonical,
     'address' => array_filter(['@type' => 'PostalAddress', 'streetAddress' => trim((string)$loc['address']), 'addressLocality' => $tk['town'], 'addressRegion' => $loc['state'], 'addressCountry' => 'IN'])];
