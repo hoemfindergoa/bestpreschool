@@ -10,9 +10,22 @@ DirectoryIndex index.php
   </IfModule>
 </FilesMatch>
 
-# School pages: /little-dreamers-at-cambridge-preschool-and-daycare-mohali
+# Addresses without .php
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # old addresses go to the new ones: /about.php -> /about, /index.php -> /
+  RewriteCond %{THE_REQUEST} ^(GET|HEAD)\s/+(.*/)?index\.php[\s?]
+  RewriteRule ^(.*/)?index\.php$ /$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} ^(GET|HEAD)\s[^\s?]+\.php[\s?]
+  RewriteRule ^(?!api/|school\.php$)(.+)\.php$ /$1 [R=301,L]
+
+  # /about opens about.php, /admin/leads opens admin/leads.php
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.php -f
+  RewriteRule ^([A-Za-z0-9/_-]+)$ $1.php [L]
+
+  # school pages: /little-dreamers-at-cambridge-preschool-and-daycare-mohali
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^([A-Za-z0-9-]+)$ school.php?slug=$1 [L]
