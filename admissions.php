@@ -14,7 +14,28 @@ if ($state !== '') {
 require __DIR__ . '/includes/header.php';
 $locs = array_values(array_filter($every, fn($l) => ($state === '' || $l['state'] === $state) && ($status === 'all' || $l['status'] === $status) && ($brand === 'all' || $l['brand'] === $brand)));
 if ($state !== '') page_banner(c('adm_state_h', ['state' => $state]), c('adm_state_p', ['state' => $state]), 'green');
-else page_banner(c('adm_' . $status . '_h'), c('adm_' . $status . '_p'), ['all' => 'pink', 'open' => 'green', 'soon' => 'yellow'][$status]);
+elseif ($status !== 'all') page_banner(c('adm_' . $status . '_h'), c('adm_' . $status . '_p'), $status === 'open' ? 'green' : 'yellow');
+else {
+    /* ---------- text in the top banner of the main Admissions page (change it here) ---------- */
+    $admText = <<<'HTML'
+<div class="adm-intro">
+  <p>Best Preschool and Daycare is a platform that helps parents discover and find the best preschools and daycare centres near their location. Parents can explore schools, compare available options and choose the right learning environment for their children.</p>
+  <ul class="adm-three"><li>Find Nearby Schools.</li><li>Explore Better Options.</li><li>Choose the Best for Your Child!</li></ul>
+</div>
+HTML;
+    ob_start();
+    page_banner(c('adm_all_h'), '{intro}', 'pink');
+    echo str_replace('<p class="reveal">{intro}</p>', $admText, ob_get_clean());
+    ?>
+<style>
+.adm-intro{position:relative;z-index:2;max-width:860px;margin:10px auto 26px}
+.page-banner .adm-intro p{max-width:760px;line-height:1.7}
+.adm-three{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;font-family:var(--f-head);font-weight:700}
+.adm-three li{background:#fff;color:#14206b;padding:10px 22px;border-radius:999px;box-shadow:0 6px 16px rgba(20,32,107,.12)}
+@media (max-width:760px){.page-banner .float-letter{display:none}}
+</style>
+<?php
+}
 ?>
 
 <section class="sec" style="padding-top:40px">
