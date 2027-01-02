@@ -6,7 +6,7 @@ require __DIR__ . '/includes/header.php';
 /* ---------- text in the top banner (change it here) ---------- */
 $franchiseText = <<<'HTML'
 <div class="fr-intro">
-  <h2>Start Your Own Preschool &amp; Daycare with the Right Brand!</h2>
+  <h2>Start Your Own ODL &amp; Daycare with the Right Brand!</h2>
   <p class="fr-dream">Your Dream of Owning a Preschool Starts Here!</p>
   <p>Explore multiple preschool and daycare brands offering investment options to suit your budget. Get connected with the right brand and receive end-to-end support, from school setup and infrastructure to teacher training, marketing and admissions.</p>
   <ul class="fr-three"><li>Find Your Brand.</li><li>Build Your School.</li><li>Grow Your Business!</li></ul>
