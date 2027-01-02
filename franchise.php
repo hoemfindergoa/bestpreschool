@@ -2,7 +2,31 @@
 require_once __DIR__ . '/includes/db.php';
 page_meta('franchise');
 require __DIR__ . '/includes/header.php';
-page_banner(c('franchise_title'), c('franchise_sub'), 'yellow');
+
+/* ---------- text in the top banner (change it here) ---------- */
+$franchiseText = <<<'HTML'
+<div class="fr-intro">
+  <h2>Start Your Own Preschool &amp; Daycare with the Right Brand!</h2>
+  <p class="fr-dream">Your Dream of Owning a Preschool Starts Here!</p>
+  <p>Explore multiple preschool and daycare brands offering investment options to suit your budget. Get connected with the right brand and receive end-to-end support, from school setup and infrastructure to teacher training, marketing and admissions.</p>
+  <ul class="fr-three"><li>Find Your Brand.</li><li>Build Your School.</li><li>Grow Your Business!</li></ul>
+</div>
+HTML;
+ob_start();
+page_banner(c('franchise_title'), '{intro}', 'yellow');
+echo str_replace('<p class="reveal">{intro}</p>', $franchiseText, ob_get_clean());
+?>
+<style>
+.fr-intro{position:relative;z-index:2;max-width:860px;margin:10px auto 26px}
+.fr-intro h2{font-size:clamp(1.5rem,3.2vw,2.35rem);line-height:1.25;margin-bottom:10px}
+.page-banner .fr-intro p{max-width:760px;line-height:1.7}
+.page-banner .fr-intro .fr-dream{font-family:var(--f-head);font-weight:700;font-size:1.3rem;color:#b81e5b}
+.fr-three{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;font-family:var(--f-head);font-weight:700}
+.fr-three li{background:#fff;color:#14206b;padding:10px 22px;border-radius:999px;box-shadow:0 6px 16px rgba(20,32,107,.12)}
+[data-theme=dark] .page-banner .fr-intro .fr-dream{color:#ffd21f}
+@media (max-width:760px){.page-banner .float-letter{display:none}}
+</style>
+<?php
 $locs = all_locations();
 ?>
 
