@@ -13,7 +13,7 @@ $franchiseText = <<<'HTML'
 </div>
 HTML;
 ob_start();
-page_banner(c('franchise_title'), '{intro}', 'yellow');
+page_banner('Franchise Opportunity', '{intro}', 'yellow');
 echo str_replace('<p class="reveal">{intro}</p>', $franchiseText, ob_get_clean());
 ?>
 <style>
